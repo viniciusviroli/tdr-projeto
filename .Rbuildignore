@@ -4,3 +4,4 @@
 ^data-raw$
 ^vignettes/\.quarto$
 ^vignettes/*_files$
+^\.github$

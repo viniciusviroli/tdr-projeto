@@ -33,3 +33,6 @@ Suggests:
     testthat (>= 3.0.0)
 VignetteBuilder: quarto
 Config/testthat/edition: 3
+URL: https://viniciusviroli.github.io/tdr-projeto/,
+    https://github.com/viniciusviroli/tdr-projeto
+BugReports: https://github.com/viniciusviroli/tdr-projeto/issues

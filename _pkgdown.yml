@@ -1,0 +1,35 @@
+url: https://viniciusviroli.github.io/tdr-projeto/
+
+lang: pt
+
+template:
+  bootstrap: 5
+
+reference:
+  - title: Leitura dos dados
+    contents:
+      - arquivo_extdata
+      - ler_cadastro
+      - ler_viagens
+
+  - title: Transformação dos dados
+    contents:
+      - empilhar_viagens
+      - arrumar_viagens
+      - juntar_cadastro
+      - calcular_viagens_relativas
+
+  - title: Resumos
+    contents:
+      - resumo_unidade
+      - resumo_categoria
+      - resumo_ano
+      - resumo_mes
+
+  - title: Modelagem
+    contents:
+      - ajustar_modelo_relativa
+
+  - title: Classe e dados
+    contents:
+      - bikestations
