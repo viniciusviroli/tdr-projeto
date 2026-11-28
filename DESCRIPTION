@@ -26,3 +26,8 @@ Imports:
     tibble,
     tidyr
 LazyData: true
+Suggests: 
+    ggplot2,
+    knitr,
+    quarto
+VignetteBuilder: quarto

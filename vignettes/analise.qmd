@@ -1,0 +1,155 @@
+---
+title: "Análise das viagens em estações de bicicletas compartilhadas"
+vignette: >
+  %\VignetteIndexEntry{Análise das viagens em estações de bicicletas compartilhadas}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+format: html
+---
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+
+library(bikestations)
+library(dplyr)
+library(ggplot2)
+```
+
+```{r}
+dados <- bikestations
+
+conferencia <- summary(dados)
+
+n_unidades <- dplyr::n_distinct(dados$codigo)
+
+unidade_sem_medicao <- dados |>
+  dplyr::group_by(codigo, nome) |>
+  dplyr::summarise(
+    ausentes = sum(is.na(viagens)),
+    .groups = "drop"
+  ) |>
+  dplyr::arrange(
+    dplyr::desc(ausentes)
+  ) |>
+  dplyr::slice(1)
+
+resumo_mes_dados <- bikestations::resumo_mes(dados)
+
+mes_maior <- resumo_mes_dados |>
+  dplyr::slice_max(
+    media_relativa,
+    n = 1
+  )
+
+mes_menor <- resumo_mes_dados |>
+  dplyr::slice_min(
+    media_relativa,
+    n = 1
+  )
+
+resumo_anos <- bikestations::resumo_ano(dados)
+
+media_2023 <- resumo_anos |>
+  dplyr::filter(ano == 2023) |>
+  dplyr::pull(media_relativa)
+
+media_2025 <- resumo_anos |>
+  dplyr::filter(ano == 2025) |>
+  dplyr::pull(media_relativa)
+
+variacao_2023_2025 <-
+  100 * (media_2025 / media_2023 - 1)
+
+categorias <- bikestations::resumo_categoria(dados)
+
+cat_maior <- categorias |>
+  dplyr::slice_max(
+    media_relativa,
+    n = 1
+  )
+
+cat_menor <- categorias |>
+  dplyr::slice_min(
+    media_relativa,
+    n = 1
+  )
+```
+
+# Os dados
+
+Os dados deste pacote são simulados e representam viagens em estações
+de bicicletas compartilhadas associadas ao login sorteado para a
+disciplina.
+
+O cadastro contém `r n_unidades` unidades.
+
+A unidade com maior número de meses sem registro foi
+`r unidade_sem_medicao$nome`, com
+`r unidade_sem_medicao$ausentes` meses sem medição.
+
+Meses sem registro foram mantidos como valores ausentes (`NA`) e não
+foram tratados como zero nas análises e resumos apresentados nesta
+vinheta.
+
+A conferência dos dados é apresentada a seguir.
+
+```{r}
+conferencia
+```
+
+# Sazonalidade
+
+O mês com maior média da medida relativa foi
+`r as.character(mes_maior$mes)` no ano
+`r mes_maior$ano`, com média de
+`r format(round(mes_maior$media_relativa, 2), decimal.mark = ",")`.
+
+O mês com menor média da medida relativa foi
+`r as.character(mes_menor$mes)` no ano
+`r mes_menor$ano`, com média de
+`r format(round(mes_menor$media_relativa, 2), decimal.mark = ",")`.
+
+```{r}
+ggplot(
+  resumo_mes_dados,
+  aes(
+    x = mes,
+    y = media_relativa,
+    color = factor(ano),
+    group = ano
+  )
+) +
+  geom_line() +
+  geom_point() +
+  labs(
+    x = "Mês",
+    y = "Média relativa",
+    color = "Ano"
+  )
+```
+
+# Variação entre 2023 e 2025
+
+A média da medida relativa apresentou variação de
+`r format(round(variacao_2023_2025, 2), decimal.mark = ",")`%
+entre 2023 e 2025.
+
+```{r}
+resumo_anos
+```
+
+# Diferenças entre categorias
+
+A categoria com maior média relativa foi
+`r cat_maior$entorno`, com média de
+`r format(round(cat_maior$media_relativa, 2), decimal.mark = ",")`.
+
+A categoria com menor média relativa foi
+`r cat_menor$entorno`, com média de
+`r format(round(cat_menor$media_relativa, 2), decimal.mark = ",")`.
+
+```{r}
+categorias
+```
