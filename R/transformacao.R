@@ -96,7 +96,7 @@ arrumar_viagens <- function(dados) {
     "set", "out", "nov", "dez"
   )
 
-  dados |>
+  resultado <- dados |>
     tidyr::pivot_longer(
       cols = c(
         "jan", "fev", "mar", "abr",
@@ -112,6 +112,13 @@ arrumar_viagens <- function(dados) {
         levels = ordem_meses
       )
     )
+
+  class(resultado) <- c(
+    "bikestations",
+    class(resultado)
+  )
+
+  resultado
 
 }
 

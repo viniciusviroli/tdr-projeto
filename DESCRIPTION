@@ -24,3 +24,4 @@ Imports:
     readr,
     rlang,
     tidyr
+LazyData: true
