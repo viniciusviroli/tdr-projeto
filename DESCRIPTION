@@ -19,3 +19,8 @@ Depends:
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.1
+Imports: 
+    dplyr,
+    readr,
+    rlang,
+    tidyr
