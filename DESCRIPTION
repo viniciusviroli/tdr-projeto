@@ -23,5 +23,6 @@ Imports:
     dplyr,
     readr,
     rlang,
+    tibble,
     tidyr
 LazyData: true

@@ -2,6 +2,7 @@
 
 S3method(print,bikestations)
 S3method(summary,bikestations)
+export(ajustar_modelo_relativa)
 export(arquivo_extdata)
 export(arrumar_viagens)
 export(calcular_viagens_relativas)
