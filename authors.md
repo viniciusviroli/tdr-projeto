@@ -7,7 +7,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/viniciusviroli/tdr-projeto/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/viniciusviroli/tdr-projeto/blob/v0.1.0/DESCRIPTION)
 
 Viroli Pereira V (2026). *bikestations: Tools for Bike Sharing Station
 Trip Analysis*. R package version 0.1.0,
