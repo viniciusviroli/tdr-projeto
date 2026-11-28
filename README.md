@@ -127,7 +127,7 @@ O projeto utiliza GitHub Actions para:
 
 ---
 
-## Uso de modelos de linguagem (LLMs)
+## Uso de LLM
 
 Foi utilizado o Microsoft Copilot como ferramenta de apoio durante o
 desenvolvimento do projeto.
